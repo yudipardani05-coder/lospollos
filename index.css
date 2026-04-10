@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 0 84% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 48 100% 50%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 220 90% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 220 90% 45%;
+    --radius: 0.625rem;
+    
+    /* Los Pollos Hermanos Colors */
+    --lph-red: 0 84% 50%;
+    --lph-yellow: 48 100% 50%;
+    --lph-blue: 220 90% 45%;
+    --lph-dark: 0 0% 10%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-lph-red {
+    color: hsl(var(--lph-red));
+  }
+  .text-lph-yellow {
+    color: hsl(var(--lph-yellow));
+  }
+  .text-lph-blue {
+    color: hsl(var(--lph-blue));
+  }
+  .bg-lph-red {
+    background-color: hsl(var(--lph-red));
+  }
+  .bg-lph-yellow {
+    background-color: hsl(var(--lph-yellow));
+  }
+  .bg-lph-blue {
+    background-color: hsl(var(--lph-blue));
+  }
+  .border-lph-red {
+    border-color: hsl(var(--lph-red));
+  }
+  .border-lph-yellow {
+    border-color: hsl(var(--lph-yellow));
+  }
+  .border-lph-blue {
+    border-color: hsl(var(--lph-blue));
+  }
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(220, 38, 38, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(220, 38, 38, 0.6); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out forwards;
+}
+
+/* Candy shimmer effect */
+.candy-shimmer {
+  background: linear-gradient(
+    90deg,
+    #3b82f6 0%,
+    #60a5fa 25%,
+    #93c5fd 50%,
+    #60a5fa 75%,
+    #3b82f6 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
